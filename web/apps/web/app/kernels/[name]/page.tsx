@@ -9,6 +9,9 @@ import { ConstraintsSection } from "./constraints"
 import { DefinitionReference } from "./reference"
 import { SolutionsSection } from "./solutions"
 
+export const runtime = 'edge';
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const definitions = await getAllDefinitions()
   return definitions.map((definition) => ({

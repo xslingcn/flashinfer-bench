@@ -4,6 +4,9 @@ import { ArrowLeft } from "lucide-react"
 import { getModel, getAllModels } from "@/lib/data-loader"
 import { ModelTabs } from "./model-tabs"
 
+export const runtime = 'edge';
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const models = await getAllModels()
   return models.map((model) => ({
