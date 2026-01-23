@@ -3,9 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "dev": "next dev -p 3030",
+    "dev": "next dev -p 13030",
     "build": "next build",
-    "start": "next start -p 3030",
+    "start": "next start -p 13030",
     "api-docs": "bash ./gen_api_docs.sh"
   },
   "dependencies": {

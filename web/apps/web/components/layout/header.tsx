@@ -1,5 +1,6 @@
 import { SiteHeader } from "@flashinfer-bench/ui"
 import { docsBasePath } from "@flashinfer-bench/config"
+import { AuthButton } from "@/components/auth-button"
 
 const NAV_ITEMS = [
   { href: docsBasePath, label: "Docs", external: true },
@@ -7,5 +8,5 @@ const NAV_ITEMS = [
 ]
 
 export function Header() {
-  return <SiteHeader navItems={NAV_ITEMS} />
+  return <SiteHeader navItems={NAV_ITEMS} rightSlot={<AuthButton />} />
 }
