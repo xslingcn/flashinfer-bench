@@ -1,9 +1,9 @@
 "use client"
 
-import { createAuthClient } from "@neondatabase/auth"
-import { BetterAuthReactAdapter } from "@neondatabase/auth/react/adapters"
+import { createAuthClient } from "@neondatabase/auth/next"
 
 type NeonAuthUser = {
+  id?: string | null
   name?: string | null
   email?: string | null
   image?: string | null
@@ -15,23 +15,8 @@ export type NeonAuthSession = {
   user?: NeonAuthUser | null
 } & Record<string, unknown>
 
-const authUrl =
-  process.env.NEXT_PUBLIC_NEON_AUTH_URL ??
-  process.env.NEON_AUTH_URL ??
-  ""
-
-const authClient = authUrl
-  ? createAuthClient(authUrl, { adapter: BetterAuthReactAdapter() })
-  : null
-
-const stubAuth = {
-  useSession: () => ({ data: null, isPending: false }),
-  signIn: { social: async () => {} },
-  signOut: async () => {},
-} as unknown as ReturnType<typeof createAuthClient>
-
-export const neonAuth = authClient ?? stubAuth
-export const neonAuthEnabled = Boolean(authClient)
+export const neonAuth = createAuthClient()
+export const neonAuthEnabled = Boolean(process.env.NEXT_PUBLIC_NEON_AUTH_URL)
 
 export function extractSession(result: unknown): NeonAuthSession | null {
   if (!result || typeof result !== "object") return null

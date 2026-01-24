@@ -11,6 +11,8 @@ export default function AuthCallbackPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [error, setError] = useState<string | null>(null)
+  const [syncing, setSyncing] = useState(false)
+  const [syncAttempted, setSyncAttempted] = useState(false)
   const sessionState = neonAuth.useSession()
   const session = extractSession(sessionState?.data ?? sessionState ?? null)
   const isPending =
@@ -28,14 +30,35 @@ export default function AuthCallbackPage() {
       setError("Neon Auth is not configured. Set NEXT_PUBLIC_NEON_AUTH_URL.")
       return
     }
-    if (session?.user) {
-      router.replace(nextPath)
+    if (!session?.user) {
+      if (!isPending) {
+        setError("Sign-in failed. Please try again.")
+      }
       return
     }
-    if (!isPending) {
-      setError("Sign-in failed. Please try again.")
-    }
-  }, [isPending, nextPath, router, session])
+    if (syncing || syncAttempted) return
+    setSyncAttempted(true)
+    setSyncing(true)
+    fetch("/api/users/sync", { method: "POST" })
+      .then(async (res) => {
+        if (res.ok) {
+          router.replace(nextPath)
+          return
+        }
+        const body = await res.json().catch(() => null)
+        const message =
+          body?.error ??
+          "Unable to fetch GitHub username. Sign-in was canceled."
+        setError(message)
+        await neonAuth.signOut()
+      })
+      .catch((err) => {
+        console.error("User sync failed", err)
+        setError("Unable to sync user profile. Sign-in was canceled.")
+        neonAuth.signOut().catch(() => {})
+      })
+      .finally(() => setSyncing(false))
+  }, [isPending, nextPath, router, session, syncAttempted, syncing])
 
   if (!error) {
     return (

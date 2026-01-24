@@ -15,6 +15,7 @@
     "@flashinfer-bench/utils": "workspace:*",
     "@monaco-editor/react": "^4.7.0",
     "@neondatabase/auth": "0.1.0-beta.21",
+    "@neondatabase/serverless": "^1.0.2",
     "@radix-ui/react-avatar": "^1.1.10",
     "@radix-ui/react-dialog": "^1.1.14",
     "@radix-ui/react-dropdown-menu": "^2.1.15",
